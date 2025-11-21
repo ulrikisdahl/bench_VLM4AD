@@ -28,11 +28,11 @@ messages = [
         "content": [
             {
                 "type": "image",
-                "image": "images/stopped_car_ahead.png",
+                "image": "images/0010.jpg",
             },
             # {"type": "text", "text": "Consider the real-world 3D locations of the objects. Is the 'no motorcycle' sign directly above the red bus?"},
             # {"type": "text", "text": "Consider the locations of the cars in the image. How many cars are within rouglhy a 10 meter radius of where the image is taken?"}
-            {"type": "text", "text": "Consider the car driving straight ahead from the viewers perspective. What should it be cautious of? Ignore the red, green and blue dotted lines."}
+            {"type": "text", "text": "Does the ego vehicle need to change lanes or deviate from the lane center due to an upcoming obstruction? Answer concise."}
         ],
     }
 ]
@@ -41,6 +41,7 @@ if enable_thinking:
     messages.insert(0, think_mesg)
 
 #prepare for inference
+print("Starting...")
 text = processor.apply_chat_template(
     messages, tokenize=False, add_generation_prompt=True
 )
@@ -64,10 +65,10 @@ output_text = processor.batch_decode(
 )
 print(f"Answer: {output_text[0]}")
 
-print()
-print(f"Model: {model}")
-print()
-print(f"Language model: {model.language_model}")
-print(f"Function signature: {help(model.extract_feature)}")
+# print()
+# print(f"Model: {model}")
+# print()
+# print(f"Language model: {model.language_model}")
+# print(f"Function signature: {help(model.extract_feature)}")
 
-print("Done")
+# print("Done")

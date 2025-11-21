@@ -89,17 +89,18 @@ model = AutoModel.from_pretrained(
     trust_remote_code=True).eval().cuda()
 tokenizer = AutoTokenizer.from_pretrained(path, trust_remote_code=True, use_fast=False)
 
-pixel_values = load_image('images/stopped_car_ahead.png', max_num=12).to(torch.bfloat16).cuda()
+pixel_values = load_image('images/0010.jpg', max_num=12).to(torch.bfloat16).cuda()
 generation_config = dict(max_new_tokens=1024, do_sample=False)
 
-question = '<image>\nConsider the car driving straight ahead from the viewers perspective. What should it be cautious of? Ignore the red, green and blue dotted lines.'
+print("Starting...")
+question = '<image>\nDoes the ego vehicle need to change lanes or deviate from the lane center due to an upcoming obstruction? Answer concise.'
 response = model.chat(tokenizer, pixel_values, question, generation_config)
 print(f'User: {question}\nAssistant: {response}')
 
-print()
-print(f"Model: {model}")
-print()
-print(f"Language model: {model.language_model}")
-print(f"Function signature: {help(model.extract_feature)}")
+# print()
+# print(f"Model: {model}")
+# print()
+# print(f"Language model: {model.language_model}")
+# print(f"Function signature: {help(model.extract_feature)}")
 
-print("Done")
+# print("Done")
